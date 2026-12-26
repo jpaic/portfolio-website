@@ -426,10 +426,27 @@ nav .container {
   margin-bottom: 0.25rem;
 }
 
+.experience-period {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.75rem;
+}
+
 .experience-date {
   font-size: 0.85rem;
   color: var(--text-color);
-  opacity: 0.8;
+}
+
+.experience-duration {
+  color: #a8a8a8;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.experience-duration::before {
+  content: "·";
+  margin-inline: 0.5rem;
 }
 
 .experience-tag {
@@ -440,8 +457,6 @@ nav .container {
   background: rgba(var(--primary-color-rgb), 0.15);
   color: var(--primary-color);
   border: 1px solid rgba(var(--primary-color-rgb), 0.3);
-  margin-right: 0.5rem;
-  vertical-align: middle;
 }
 
 .experience-details {
@@ -504,17 +519,12 @@ nav .container {
 /* Projects Section */
 .projects-section {
   height: auto;
-  padding: 1.5rem 0;
-}
-
-.projects-section .section-title {
-  margin-bottom: 3vh;
+  min-height: 100vh;
 }
 
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(18.75rem, .75fr));
-  grid-template-rows: 20rem 20rem;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
   gap: 1.25rem;
   margin-bottom: 1rem;
 }
@@ -536,10 +546,9 @@ nav .container {
 }
 
 .project-card:hover {
-  height:140%;
   z-index:10;
   box-shadow: 0 -3rem 5rem rgba(0, 0, 0, 0.3);
-  transform: translateY(calc(25% * -1));
+  transform: translateY(-0.625rem);
 }
 
 .project-info {
@@ -555,29 +564,22 @@ nav .container {
 }
 
 .project-image-wrapper {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 3 / 1;
-  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
 }
 
 .project-image-wrapper img {
-  width: 25%;
-  height: auto;
-  object-fit: cover;
-  display: block;
+  width: 4.5rem;
+  height: 4.5rem;
 }
 
 .project-tech {
-  position: absolute;
-  top: 0.5rem;
-  right: 0.5rem;
-
   display: flex;
   flex-direction: column;
   gap: 0.3rem;
-
-  z-index: 2;
+  text-align: center;
 }
 
 .project-tech span {
@@ -592,7 +594,7 @@ nav .container {
 
 .project-links {
   margin-top: auto;
-  padding-top: 0.625rem;
+  padding-top: 1.25rem;
   display: flex;
   gap: 0.625rem;
 }
@@ -709,6 +711,39 @@ nav .container {
 
 /* Responsive Styles */
 
+@media (width > 64rem) {
+  .skills-section {
+    height: auto;
+    min-height: 100vh;
+  }
+}
+
+@media (max-width: 75rem) {
+  .project-links .btn {
+    padding-inline: 0.75rem;
+  }
+}
+
+@media (min-width: 64rem) and (max-width: 75rem) {
+  .project-info {
+    font-size: 0.9375rem;
+  }
+
+  .project-info h3 {
+    font-size: 1.15rem;
+  }
+}
+
+@media (min-width: 64rem) and (max-height: 50rem) {
+  .projects-section {
+    padding-block: 2rem;
+  }
+
+  .projects-section .section-title {
+    margin-bottom: 2.5rem;
+  }
+}
+
 @media (max-width: 64rem) {
 	
   .section{
@@ -729,7 +764,6 @@ nav .container {
   }
   
   .project-card:hover {
-    height: 100%;
     transform: none;
     box-shadow: var(--box-shadow);
     z-index: 1;
@@ -759,7 +793,6 @@ nav .container {
   }
   
   .projects-grid{
-	grid-template-rows: auto;
 	gap: 1rem;
   }
 	
@@ -790,6 +823,10 @@ nav .container {
   .experience-timeline::before {
     left: 0;
     transform: none;
+  }
+
+  .experience-period {
+    justify-content: center;
   }
 
   .experience-card,
@@ -854,10 +891,6 @@ nav .container {
 	justify-content:center;
   }
 
-  .project-image-wrapper{
-    display: none;
-  }
-  
   .nav-list {
     position: fixed;
     top: 5rem;

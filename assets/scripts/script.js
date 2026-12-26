@@ -22,7 +22,26 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   });
   
-  document.getElementById('currentYear').textContent = new Date().getFullYear();
+  const today = new Date();
+  document.getElementById('currentYear').textContent = today.getFullYear();
+
+  function monthIndex(time) {
+    const [year, month] = time.dateTime.split('-').map(Number);
+    return year * 12 + month - 1;
+  }
+
+  document.querySelectorAll('.experience-date').forEach(period => {
+    const [start, end] = period.querySelectorAll('time');
+    const lastMonth = end ? monthIndex(end) : today.getFullYear() * 12 + today.getMonth();
+    // Count both the first and last calendar months of the role.
+    const months = lastMonth - monthIndex(start) + 1;
+    if (months < 1) return;
+
+    const duration = document.createElement('span');
+    duration.className = 'experience-duration';
+    duration.textContent = `${months} ${months === 1 ? 'month' : 'months'}`;
+    period.append(duration);
+  });
   
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function(e) {
